@@ -225,6 +225,7 @@ This repo is public: no private hostnames, IPs or personal details here.
   files outside the repo, so put the symptom, what is ruled out, build specifics and code excerpts in the prompt, ask
   for ranked hypotheses plus the cheapest diagnostic, and verify the answer yourself. It found the FEX 32-bit cause
   (fallback vsyscall page mapped read-only) after a wrong lead of mine.
+- Distilled Codex review transcripts (deliberate DNS choice, how to write review rounds): [docs/memory/codex-기록-2026-11.md](memory/codex-기록-2026-11.md).
 - Two models reviewing the same diff is worth the tokens (2026-10-26, the maintainer asked for
   "sonnet 5.5 및 gpt sol6.1로 검수"): Claude Sonnet 5.5 through the Agent tool and
   `codex exec -m gpt-6.1-sol -s read-only` (if it answers "Selected model is at capacity", fall back to
