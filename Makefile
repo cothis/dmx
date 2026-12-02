@@ -1,6 +1,6 @@
 BIN := .build/release/dmx
 
-.PHONY: build app install-app apptest localnettest localnetupdatetest menutest install kernel qemu fex guest selftest daemontest mcptest clocktest sandboxtest x86test dockertest soaktest importtest launchdtest namestest crashtest imagetest javatest storagetest pressuretest benchmark test formaltest formalcheck lifecycletest remaininglifecycletest release clean
+.PHONY: build app install-app apptest localnettest localnetupdatetest menutest install kernel qemu fex guest selftest daemontest mcptest clocktest sandboxtest x86test dockertest soaktest importtest launchdtest namestest crashtest imagetest javatest storagetest pressuretest benchmark test identitycheck formaltest formalcheck lifecycletest remaininglifecycletest release clean
 
 PREFIX ?= $(HOME)/.local
 
@@ -137,6 +137,11 @@ pressuretest: build
 # scripts/benchmark.py can also drive an existing engine (docs/benchmark.md).
 benchmark: build
 	python3 -I scripts/benchmark.py $(BIN)
+
+# This repo is public: commits must carry the repo-local noreply identity, never a personal address.
+identitycheck:
+	@test "$$(git config user.name)" = cothis && test "$$(git config user.email)" = 50898502+cothis@users.noreply.github.com \
+	  || { echo 'identitycheck: set the repo-local identity: git config user.name cothis && git config user.email 50898502+cothis@users.noreply.github.com' >&2; exit 1; }
 
 # Unit tests that need no VM (the virtio-fs server's path containment).
 test:
