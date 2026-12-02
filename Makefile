@@ -154,17 +154,19 @@ remaininglifecycletest: build guest
 	python3 formal/lifecycle-remaining/check-vm.py
 	python3 -I scripts/test-lifecycle-remaining.py $(BIN)
 
-# Every TLA+ model plus the model-to-code tables, in about 15 s; part of the AGENTS.md checks.
+# Every TLA+ model plus the model-to-code tables and their checker's regression cases, in about
+# 15 s; part of the AGENTS.md checks. A relative TLA2TOOLS is made absolute (TLC runs in tla/).
 # Missing Java or tla2tools.jar fails: a model check that cannot run must not pass.
 # Logs go to .build/formal-check, so the committed evidence stays as recorded.
 TLA2TOOLS ?= $(HOME)/.cache/proof-skills/tla2tools.jar
 formalcheck:
 	@java -version >/dev/null 2>&1 || { echo "formalcheck: no working java (Java 11+ needed)"; exit 1; }
-	@test -f "$(TLA2TOOLS)" || { echo "formalcheck: no $(TLA2TOOLS); set TLA2TOOLS to a local tla2tools.jar"; exit 1; }
+	@test -f "$(abspath $(TLA2TOOLS))" || { echo "formalcheck: no $(TLA2TOOLS); set TLA2TOOLS to a local tla2tools.jar"; exit 1; }
+	python3 -I formal/test_check_correspondence.py
 	python3 formal/check-correspondence.py
-	TLA2TOOLS="$(TLA2TOOLS)" python3 formal/check.py --out .build/formal-check/rpc-fd
-	TLA2TOOLS="$(TLA2TOOLS)" python3 formal/vm-device-lifetime/check.py --out .build/formal-check/vm-device-lifetime
-	TLA2TOOLS="$(TLA2TOOLS)" python3 formal/lifecycle-remaining/check-model.py --out .build/formal-check/lifecycle-remaining
+	TLA2TOOLS="$(abspath $(TLA2TOOLS))" python3 formal/check.py --out .build/formal-check/rpc-fd
+	TLA2TOOLS="$(abspath $(TLA2TOOLS))" python3 formal/vm-device-lifetime/check.py --out .build/formal-check/vm-device-lifetime
+	TLA2TOOLS="$(abspath $(TLA2TOOLS))" python3 formal/lifecycle-remaining/check-model.py --out .build/formal-check/lifecycle-remaining
 
 # Bounded safety models plus real Core FD/EMFILE probes (Java + cached TLA+ jar required).
 # Child-only forced FD reuse never shares the unit runner's descriptor namespace.

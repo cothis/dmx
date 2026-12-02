@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parent
 parser=argparse.ArgumentParser(description='Logs go to evidence/ unless --out names another folder.')
 parser.add_argument('--out',type=Path,default=root/'evidence')
 out=parser.parse_args().out.resolve();out.mkdir(parents=True,exist_ok=True)
-jar=Path(os.environ.get('TLA2TOOLS',Path.home()/'.cache/proof-skills/tla2tools.jar'))
+jar=Path(os.environ.get('TLA2TOOLS',Path.home()/'.cache/proof-skills/tla2tools.jar')).expanduser().resolve()
 assert hashlib.sha256((root/'tla/Properties.tla').read_bytes()).hexdigest()==(root/'properties.sha256').read_text().strip(), 'Frozen properties changed'
 results=[]
 for config,violation in [('MC',None),('MC_old','NoFreedRAM'),('MC_drain','NoFreedRAM'),('MC_guard','NoForeignHV'),('MC_sanity','NeverCompletes')]:

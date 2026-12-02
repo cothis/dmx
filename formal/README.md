@@ -17,6 +17,8 @@ make formaltest    # unit suite, FD/RPC models and real Core probes
 code as `` `path::Type.member` `` (or `` `path` ``), and the check fails when that declaration is gone
 or a row uses line numbers, which drifted unnoticed after v0.4.8. It proves the names exist, not
 that the code still behaves as modeled; read the row again when its code changes.
+Comments and string literals do not count as declarations or braces; the checker's regression
+cases are `formal/test_check_correspondence.py`, which `make formalcheck` runs first.
 
 This runs the ordinary unit suite, both current models and dedicated child probes against
 **freshly built** debug DMXCore. The probe runner also builds Core when invoked directly,

@@ -191,7 +191,8 @@ This repo is public: no private hostnames, IPs or personal details here.
 
 - 2026-12-02: Formal correspondence tables name code by declaration (`path::Type.member`), never by line
   range; `make formalcheck` rejects line numbers and missing names. When it fails, decide drift (update the
-  table/model) versus a real bug before editing, and never weaken a frozen property to pass.
+  table/model) versus a real bug before editing, and never weaken a frozen property to pass. Its name lookup
+  ignores comments and strings; add a fixture to `formal/test_check_correspondence.py` for each new miss.
 
 - 2026-10-29: Frozen formal properties can still be made tautological by ghost updates tied
   to a fix selector. Observe actual bindings/events and mutate guards, ownership, atomicity,
