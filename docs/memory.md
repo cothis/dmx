@@ -245,4 +245,4 @@ This repo is public: no private hostnames, IPs or personal details here.
   before ballooning.
 - A pushed main and a green test matrix are not a public release; release and notarization are maintainer decisions.
 - Guest agent: control and exec must use separate vsock connections, or you get `Broken pipe`.
-- 2026-12-02: at the maintainer's request, history since 2026-11-15 was rewritten once (author/committer/tagger only, trees unchanged, `v0.5.0` tag moved) because the repo-local identity had gone missing. "Never force-push" still stands; `make identitycheck` now runs first in the checks.
+- 2026-12-02: at the maintainer's request, history since 2026-11-15 was rewritten once (author/committer/tagger only, trees and dates unchanged, `v0.5.0` tag moved; 6 old SHAs quoted in 5 commit messages were rewritten to the new SHAs) because the repo-local identity had gone missing. "Never force-push" still stands; `make identitycheck` now runs first in the checks.

@@ -140,8 +140,10 @@ benchmark: build
 
 # This repo is public: commits must carry the repo-local noreply identity, never a personal address.
 identitycheck:
-	@test "$$(git config user.name)" = cothis && test "$$(git config user.email)" = 50898502+cothis@users.noreply.github.com \
-	  || { echo 'identitycheck: set the repo-local identity: git config user.name cothis && git config user.email 50898502+cothis@users.noreply.github.com' >&2; exit 1; }
+	@id='cothis <50898502+cothis@users.noreply.github.com>'; \
+	test "$$(git config --local user.name) <$$(git config --local user.email)>" = "$$id" \
+	  && git var GIT_AUTHOR_IDENT | grep -qF "$$id " && git var GIT_COMMITTER_IDENT | grep -qF "$$id " \
+	  || { echo 'identitycheck: set the repo-local identity: git config user.name cothis && git config user.email 50898502+cothis@users.noreply.github.com, and unset GIT_AUTHOR_*/GIT_COMMITTER_* overrides' >&2; exit 1; }
 
 # Unit tests that need no VM (the virtio-fs server's path containment).
 test:
