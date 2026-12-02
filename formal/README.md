@@ -9,8 +9,14 @@ This is scoped bounded safety evidence, not whole-program or unbounded proof.
 Run from the root:
 
 ```sh
-make formaltest
+make formalcheck   # every model + model-to-code tables, ~10 s, part of the AGENTS.md checks
+make formaltest    # unit suite, FD/RPC models and real Core probes
 ```
+
+`formal/check-correspondence.py` reads every `CORRESPONDENCE.md` table: each row names its
+code as `` `path::Type.member` `` (or `` `path` ``), and the check fails when that declaration is gone
+or a row uses line numbers, which drifted unnoticed after v0.4.8. It proves the names exist, not
+that the code still behaves as modeled; read the row again when its code changes.
 
 This runs the ordinary unit suite, both current models and dedicated child probes against
 **freshly built** debug DMXCore. The probe runner also builds Core when invoked directly,

@@ -1,6 +1,6 @@
 BIN := .build/release/dmx
 
-.PHONY: build app install-app apptest localnettest localnetupdatetest menutest install kernel qemu fex guest selftest daemontest mcptest clocktest sandboxtest x86test dockertest soaktest importtest launchdtest namestest crashtest imagetest javatest storagetest pressuretest benchmark test formaltest lifecycletest remaininglifecycletest release clean
+.PHONY: build app install-app apptest localnettest localnetupdatetest menutest install kernel qemu fex guest selftest daemontest mcptest clocktest sandboxtest x86test dockertest soaktest importtest launchdtest namestest crashtest imagetest javatest storagetest pressuretest benchmark test formaltest formalcheck lifecycletest remaininglifecycletest release clean
 
 PREFIX ?= $(HOME)/.local
 
@@ -154,9 +154,22 @@ remaininglifecycletest: build guest
 	python3 formal/lifecycle-remaining/check-vm.py
 	python3 -I scripts/test-lifecycle-remaining.py $(BIN)
 
+# Every TLA+ model plus the model-to-code tables, in about 15 s; part of the AGENTS.md checks.
+# Missing Java or tla2tools.jar fails: a model check that cannot run must not pass.
+# Logs go to .build/formal-check, so the committed evidence stays as recorded.
+TLA2TOOLS ?= $(HOME)/.cache/proof-skills/tla2tools.jar
+formalcheck:
+	@java -version >/dev/null 2>&1 || { echo "formalcheck: no working java (Java 11+ needed)"; exit 1; }
+	@test -f "$(TLA2TOOLS)" || { echo "formalcheck: no $(TLA2TOOLS); set TLA2TOOLS to a local tla2tools.jar"; exit 1; }
+	python3 formal/check-correspondence.py
+	TLA2TOOLS="$(TLA2TOOLS)" python3 formal/check.py --out .build/formal-check/rpc-fd
+	TLA2TOOLS="$(TLA2TOOLS)" python3 formal/vm-device-lifetime/check.py --out .build/formal-check/vm-device-lifetime
+	TLA2TOOLS="$(TLA2TOOLS)" python3 formal/lifecycle-remaining/check-model.py --out .build/formal-check/lifecycle-remaining
+
 # Bounded safety models plus real Core FD/EMFILE probes (Java + cached TLA+ jar required).
 # Child-only forced FD reuse never shares the unit runner's descriptor namespace.
 formaltest: test
+	python3 formal/check-correspondence.py
 	python3 formal/check.py
 	python3 formal/frame-connection-lifetime/repro/check-code.py
 
