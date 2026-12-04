@@ -96,16 +96,8 @@ This repo is public: no private hostnames, IPs or personal details here.
   from a path with no symlink (`/tmp` resolves to `/private/tmp` and its daemon lookup finds nothing),
   and stop a crashed run's daemon: it keeps the suite's ports and breaks the next run.
 
-- 2026-12-02: Formal correspondence tables name code by declaration (`path::Type.member`), never by line
-  range; `make formalcheck` rejects line numbers and missing names. When it fails, decide drift (update the
-  table/model) versus a real bug before editing, and never weaken a frozen property to pass. Its name lookup
-  ignores comments and strings; add a fixture to `formal/test_check_correspondence.py` for each new miss.
-
-- 2026-10-29: Frozen formal properties can still be made tautological by ghost updates tied
-  to a fix selector. Observe actual bindings/events and mutate guards, ownership, atomicity,
-  error paths and replay independently. A progress test must assert before teardown supplies
-  its wakeup; destructive FD reuse needs a child, not only suite serialization. Check newly
-  added fallible work both before and after a transaction's first side effect.
+- Formal models: correspondence tables name code by declaration, never by line range; ghost updates can make
+  frozen properties tautological, so mutate guards and error paths independently → [formal-models](memory/formal-models.md).
 
 - 2026-10-27: Run every command you put in a document. README's signature check first used `codesign -dv`,
   which does not print the Authority chain it was meant to show; only running it caught that.
@@ -119,7 +111,6 @@ This repo is public: no private hostnames, IPs or personal details here.
   files outside the repo, so put the symptom, what is ruled out, build specifics and code excerpts in the prompt, ask
   for ranked hypotheses plus the cheapest diagnostic, and verify the answer yourself. It found the FEX 32-bit cause
   (fallback vsyscall page mapped read-only) after a wrong lead of mine.
-- Distilled Codex review transcripts (deliberate DNS choice, how to write review rounds): [docs/memory/codex-기록-2026-11.md](memory/codex-기록-2026-11.md).
 - Two models reviewing the same diff is worth the tokens (2026-10-26, the maintainer asked for
   "sonnet 5.5 및 gpt sol6.1로 검수"): Claude Sonnet 5.5 through the Agent tool and
   `codex exec -m gpt-6.1-sol -s read-only` (if it answers "Selected model is at capacity", fall back to
@@ -140,4 +131,6 @@ This repo is public: no private hostnames, IPs or personal details here.
 - [docs/memory/competitor-benchmarks.md](memory/competitor-benchmarks.md): Read before installing Docker Desktop, OrbStack or Colima on this Mac for a comparison.
 - [docs/memory/fex-emulator.md](memory/fex-emulator.md): Read when building, testing or debugging the FEX x86 emulator or comparing emulator builds.
 - [docs/memory/guest-network.md](memory/guest-network.md): Read when working on guest networking, DNS (AAAA/TCP fallback), the UDP relay or raw-fd cancellation.
+- [docs/memory/formal-models.md](memory/formal-models.md): Read before editing `formal/` models or `CORRESPONDENCE.md` tables, or when `make formalcheck` fails.
+- [docs/memory/tidy-docs.md](memory/tidy-docs.md): Read when adding hooks or checks that enforce rules written only in these docs.
 - [docs/memory/macos-app-permissions.md](memory/macos-app-permissions.md): Read when working on dmx.app, the menu bar item, local network permission, trust/admin dialogs or Hypervisor tests.
