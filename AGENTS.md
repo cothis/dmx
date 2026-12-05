@@ -42,6 +42,6 @@ phase with its tasks, the next task, and the measurements so far.
 ## 기준·검사
 
 - 기준(SOT): `docs/PLAN.md` (goal, decisions, next task, measurements) wins over every other doc; maintainer preferences live in `docs/memory.md`; guest inputs are only what `scripts/build-guest.py` pins.
-- 검사: `make identitycheck && make test && make formalcheck && make guest && make selftest`
+- 검사: `make identitycheck && make testenvcheck && make test && make formalcheck && make guest && make selftest`
 - `make formalcheck` (~10 s) reruns every TLA+ model and checks that each `formal/*/CORRESPONDENCE.md` row names code that still exists; it fails without Java or `tla2tools.jar`. A failure is drift (the table or model no longer matches the code) or a real bug: decide which before changing anything, and never weaken a property to pass.
 - `make selftest` builds and boots the real VM (runs on this Mac only). Run the checks before committing code changes; docs-only changes skip them.

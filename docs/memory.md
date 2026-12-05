@@ -53,17 +53,12 @@ This repo is public: no private hostnames, IPs or personal details here.
 
 ## Lessons
 
-- 2026-11-20: A test against a throwaway DMX_HOME must set DOCKER_HOST as well. Without it the `docker` CLI uses the
-  `dmx` context, the maintainer's installed engine: it woke that engine and ran test containers in it. Its failures also
-  looked like a product bug: a launchd engine has macOS's local network access blocked, so `.local` lookups fail there.
+- 2026-11-20: A test against a throwaway DMX_HOME must set DOCKER_HOST as well, or the `docker` CLI wakes the installed engine → `make testenvcheck` blocks it. A launchd engine has macOS's local network access blocked, so `.local` lookups fail there; such failures look like a product bug.
 - 2026-11-20: Cleanup run inside a cancelled task does nothing if it goes through `DaemonClient.connect` (or anything
   that checks cancellation first): a cancelled `dmx sandbox exec` never killed its command, and two review rounds missed
   it because only the timeout path was tested. Run such cleanup in an unstructured `Task {}` and await it, and test the
   cancel path. A task group does not bound a wait either: it waits for every child; race a continuation instead.
-- 2026-11-20: `make kernel`, `make qemu`, `make fex` and `make build` all re-sign `.build/release/dmx` in place
-  (`codesign --force`). Starting one while a build VM runs from that binary slowed the running builds about
-  30-fold (kernel 1 h 52 min unfinished, 3.5 min alone; FEX 45 s alone). Run them one at a time, and build a
-  test binary elsewhere while a VM runs.
+- 2026-11-20: `make build` (so `kernel`, `qemu`, `fex`) re-signs `.build/release/dmx` in place; doing that under a running build VM slowed it ~30-fold → `scripts/check-dmx-idle.py` makes `make build` refuse while that binary runs. Build a test binary elsewhere while a VM runs.
 - 2026-11-20: Alpine removes superseded packages from its mirrors, so pinned guest inputs stop downloading
   (15 of 196 on 2026-11-20, docker-engine and runc among them). Re-pin with each build script's `--lock` and
   the current versions, then check every new file with `scripts/verify-apk.py`; `--lock` alone only hashes
@@ -91,8 +86,7 @@ This repo is public: no private hostnames, IPs or personal details here.
 - 2026-11-04: Comparing two builds, alternate them in short blocks and swap which goes first. A loop
   that always ran the candidate first made it look twice as crash-prone (25/75 vs 12/75) while other
   work's load fell; swapped, at a steady load, the same builds gave 0/60 and 5/60.
-- 2026-11-04: Look before `rm -rf .build`: PLAN and HANDOFF can name preserved references inside it. In
-  zsh an unmatched glob aborts the whole command, so a failed `ls` proves nothing. Run test-daemon.py
+- 2026-11-04: `rm -rf .build` and `make clean` are stopped while PLAN/HANDOFF name preserved files inside it → `scripts/guard-clean.py` (Claude hook in `.claude/settings.json`; `DMX_CLEAN_OK=1` after checking). In zsh an unmatched glob aborts the whole command, so a failed `ls` proves nothing. Run test-daemon.py
   from a path with no symlink (`/tmp` resolves to `/private/tmp` and its daemon lookup finds nothing),
   and stop a crashed run's daemon: it keeps the suite's ports and breaks the next run.
 

@@ -1,11 +1,14 @@
 BIN := .build/release/dmx
 
-.PHONY: build app install-app apptest localnettest localnetupdatetest menutest install kernel qemu fex guest selftest daemontest mcptest clocktest sandboxtest x86test dockertest soaktest importtest launchdtest namestest crashtest imagetest javatest storagetest pressuretest benchmark test identitycheck formaltest formalcheck lifecycletest remaininglifecycletest release clean
+.PHONY: build app install-app apptest localnettest localnetupdatetest menutest install kernel qemu fex guest selftest daemontest mcptest clocktest sandboxtest x86test dockertest soaktest importtest launchdtest namestest crashtest imagetest javatest storagetest pressuretest benchmark test identitycheck testenvcheck formaltest formalcheck lifecycletest remaininglifecycletest release clean
 
 PREFIX ?= $(HOME)/.local
 
 # Hypervisor.framework refuses to run without this entitlement; ad-hoc signing is enough locally.
+# A running dmx executes $(BIN); re-signing it in place slowed a running build VM about 30-fold,
+# so every target that builds (kernel, qemu, fex, selftest, the tests) refuses first.
 build:
+	python3 -I scripts/check-dmx-idle.py $(BIN)
 	swift build -c release
 	codesign --force --sign - --entitlements dmx.entitlements $(BIN)
 
@@ -145,6 +148,11 @@ identitycheck:
 	  && git var GIT_AUTHOR_IDENT | grep -qF "$$id " && git var GIT_COMMITTER_IDENT | grep -qF "$$id " \
 	  || { echo 'identitycheck: set the repo-local identity: git config user.name cothis && git config user.email 50898502+cothis@users.noreply.github.com, and unset GIT_AUTHOR_*/GIT_COMMITTER_* overrides' >&2; exit 1; }
 
+# A test that sets a throwaway DMX_HOME and runs the docker CLI must also set DOCKER_HOST, or it wakes the installed engine.
+testenvcheck:
+	python3 -I scripts/check-test-env.py --selftest
+	python3 -I scripts/check-test-env.py
+
 # Unit tests that need no VM (the virtio-fs server's path containment).
 test:
 	swift test
@@ -188,5 +196,7 @@ release:
 	@test -n "$(VERSION)" || { echo "usage: make release VERSION=0.1.0"; exit 1; }
 	python3 -I scripts/release.py --version $(VERSION)
 
+# Refuses while docs/PLAN.md or docs/HANDOFF.md name preserved files inside .build (DMX_CLEAN_OK=1 after checking).
 clean:
+	python3 -I scripts/guard-clean.py
 	rm -rf .build
