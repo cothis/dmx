@@ -21,3 +21,4 @@ Moved from `docs/memory.md` (index) on 2026-12-04 to keep the index under 15 KB.
   then hit a user's Mac: a 1-in-100 receive deadlock at boot (64 KB frames vs. the 32 x 1536 bytes of
   buffers Linux always keeps posted). Loop the failing step in isolation (here 300 fresh boots) before
   calling a failure environmental, and keep the first failure in the record either way.
+- Guest agent: control and exec must use separate vsock connections, or you get `Broken pipe`. (Moved from the index on 2026-12-06.)

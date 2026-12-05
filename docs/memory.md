@@ -19,8 +19,6 @@ This repo is public: no private hostnames, IPs or personal details here.
   needs it.
 - 2026-11-20: Declined the Homebrew tap as a separate public repository ("공개저장소가 여러개로 나뉘는건 별로").
   Do not create `homebrew-dmx` or other side repositories; a cask inside this repo is possible only if asked.
-- 2026-11-20: Approved local names (`*.dmx.local`) with an admin prompt and a trusted, name-constrained CA ("로컬이름은 ok").
-
 - 2026-11-20: Approved Phase 13 in PLAN.md (ideas from comparing dmx with Kiri; README first). Work it one item per
   session through "이어서 진행해", not with parallel subagents: one VM and quiet-host measurements. Keep real dockerd.
 
@@ -111,11 +109,7 @@ This repo is public: no private hostnames, IPs or personal details here.
   `gpt-6-astra`). Both found the same two worst defects in code that had already shipped, and between them nine more.
   Give them the diff range, the project rules and the riskiest areas, ask for file:line plus the sequence that breaks
   it, and verify every claim against the code before fixing: a few were already handled or needed narrowing.
-- `guest_used_mb` from `MemAvailable` overstates use; use `total - free - buffers - cached + shmem`. Intermediate
-  balloon growth is not successful reclaim: wait for balloon state and footprint recovery. Unplug virtio-mem surplus
-  before ballooning.
 - A pushed main and a green test matrix are not a public release; release and notarization are maintainer decisions.
-- Guest agent: control and exec must use separate vsock connections, or you get `Broken pipe`.
 - 2026-12-02: at the maintainer's request, history since 2026-11-15 was rewritten once (author/committer/tagger only, trees and dates unchanged, `v0.5.0` tag moved; 6 old SHAs quoted in 5 commit messages were rewritten to the new SHAs) because the repo-local identity had gone missing. "Never force-push" still stands; `make identitycheck` now runs first in the checks.
 
 ## Topic pages
@@ -124,7 +118,8 @@ This repo is public: no private hostnames, IPs or personal details here.
 - [docs/memory/releases.md](memory/releases.md): Read before a release, a tag, a GitHub release, an update/installer change or any public post.
 - [docs/memory/competitor-benchmarks.md](memory/competitor-benchmarks.md): Read before installing Docker Desktop, OrbStack or Colima on this Mac for a comparison.
 - [docs/memory/fex-emulator.md](memory/fex-emulator.md): Read when building, testing or debugging the FEX x86 emulator or comparing emulator builds.
-- [docs/memory/guest-network.md](memory/guest-network.md): Read when working on guest networking, DNS (AAAA/TCP fallback), the UDP relay or raw-fd cancellation.
+- [docs/memory/guest-network.md](memory/guest-network.md): Read when working on guest networking, DNS (AAAA/TCP fallback), the UDP relay, raw-fd cancellation or guest agent vsock connections.
+- [docs/memory/memory-measurement.md](memory/memory-measurement.md): Read when measuring guest memory or working on balloon/virtio-mem reclaim.
 - [docs/memory/formal-models.md](memory/formal-models.md): Read before editing `formal/` models or `CORRESPONDENCE.md` tables, or when `make formalcheck` fails.
 - [docs/memory/tidy-docs.md](memory/tidy-docs.md): Read when adding hooks or checks that enforce rules written only in these docs.
-- [docs/memory/macos-app-permissions.md](memory/macos-app-permissions.md): Read when working on dmx.app, the menu bar item, local network permission, trust/admin dialogs or Hypervisor tests.
+- [docs/memory/macos-app-permissions.md](memory/macos-app-permissions.md): Read when working on dmx.app, the menu bar item, local network permission, trust/admin dialogs, local `*.dmx.local` names or Hypervisor tests.

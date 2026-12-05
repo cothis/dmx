@@ -23,3 +23,4 @@ Moved from `docs/memory.md` (index) on 2026-12-04 to keep the index under 15 KB.
   path each time, so `allowed -> blocked` was certain whatever updates did; I then proposed a launchd key on a
   log-based theory, and probes under identifiers macOS had never seen refuted both. Isolate from the state
   this Mac has piled up, and let the measurement drop the fix.
+- 2026-11-20: Approved local names (`*.dmx.local`) with an admin prompt and a trusted, name-constrained CA ("로컬이름은 ok"). (Moved from the index on 2026-12-06.)
