@@ -49,6 +49,8 @@ This repo is public: no private hostnames, IPs or personal details here.
 - "남은 작업 진행하자. 문서도 현행화해": start at PLAN.md and HANDOFF.md, do one coherent next item, update
   plan/progress/measurements in the same work, verify on a real VM, commit, push.
 
+- 2026-12-11 pending (user asked to do it later): the Oracle server's Docker 29.6.2 (containerd image store) deletes the old image immediately when `docker build -t X:local` moves the tag, so no rollback image survives a deploy. Check whether dmx has the same behaviour (build the same tag twice, then `docker image inspect <old id>`), and if it does, improve it (keep a `:prev` tag or the old image). Oracle-side background and the fix are in `~/dev/artifacts/relay/docker-audit/20261211-prev/cause.md`.
+
 ## Lessons
 
 - 2026-11-20: A test against a throwaway DMX_HOME must set DOCKER_HOST as well, or the `docker` CLI wakes the installed engine → `make testenvcheck` blocks it. A launchd engine has macOS's local network access blocked, so `.local` lookups fail there; such failures look like a product bug.
