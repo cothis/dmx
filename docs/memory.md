@@ -100,17 +100,11 @@ This repo is public: no private hostnames, IPs or personal details here.
   before the writer finished (a rehearsal check read its result file too early). Capture exit codes, and read
   result files after the command returns.
 
-- When stuck on a hard debugging problem, ask Codex for a second opinion (2026-10-26):
-  `perl -e 'alarm 900; exec @ARGV' codex exec -m gpt-6-astra -s read-only - < prompt.txt`. Its sandbox cannot read
-  files outside the repo, so put the symptom, what is ruled out, build specifics and code excerpts in the prompt, ask
-  for ranked hypotheses plus the cheapest diagnostic, and verify the answer yourself. It found the FEX 32-bit cause
-  (fallback vsyscall page mapped read-only) after a wrong lead of mine.
-- Two models reviewing the same diff is worth the tokens (2026-10-26, the maintainer asked for
-  "sonnet 5.5 및 gpt sol6.1로 검수"): Claude Sonnet 5.5 through the Agent tool and
-  `codex exec -m gpt-6.1-sol -s read-only` (if it answers "Selected model is at capacity", fall back to
-  `gpt-6-astra`). Both found the same two worst defects in code that had already shipped, and between them nine more.
-  Give them the diff range, the project rules and the riskiest areas, ask for file:line plus the sequence that breaks
-  it, and verify every claim against the code before fixing: a few were already handled or needed narrowing.
+- 2026-10-26: Stuck on hard debugging, ask Codex (read-only) for ranked hypotheses; review risky diffs with two models
+  (Sonnet + Codex, the maintainer's request). Verify every claim yourself → [codex-기록-2026-11](memory/codex-기록-2026-11.md#second-opinions-and-two-model-reviews).
+- 2026-12-14: A sysmon "30분 CPU" alert for `qemu-system-aarch64` is not dmx: dmx starts no `qemu-system` on the Mac
+  (only `qemu-x86_64` inside the VM). The ones seen were Android emulators lent by mataengd (`-avd lh_api29`/`gc_pixel6`)
+  and in use by other sessions, so do not kill them; whether sysmon should skip them is outside this repo. (확인: 대화 a01944a5-d1a9-4377-88a1-594216d75f9a 2026-12-14)
 - A pushed main and a green test matrix are not a public release; release and notarization are maintainer decisions.
 - 2026-12-02: at the maintainer's request, history since 2026-11-15 was rewritten once (author/committer/tagger only, trees and dates unchanged, `v0.5.0` tag moved; 6 old SHAs quoted in 5 commit messages were rewritten to the new SHAs) because the repo-local identity had gone missing. "Never force-push" still stands; `make identitycheck` now runs first in the checks.
 
